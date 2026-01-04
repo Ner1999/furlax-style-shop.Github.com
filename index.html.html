@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Furlax Style Shopp</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Font Awesome pour icône WhatsApp -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* --- Général --- */
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f5f1e6;
+  color:#111;
+}
+header{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:25px 10px;
+}
+.logo{
+  font-size:30px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.logo span{color:#c6a85a}
+nav{
+  text-align:center;
+  padding:12px;
+  background:#f2ead6;
+}
+nav a{
+  margin:0 12px;
+  text-decoration:none;
+  color:#111;
+  font-weight:bold;
+  font-size:16px;
+}
+
+/* --- Catalogue --- */
+.catalogue{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:30px;
+}
+.product{
+  background:#fff8f0;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+  transition:transform 0.3s, box-shadow 0.3s;
+  text-align:center;
+}
+.product:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.product img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+.product h3{
+  margin:15px 0 5px 0;
+  font-size:18px;
+}
+.price{
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+/* --- Boutons --- */
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:15px auto 25px auto;
+  padding:12px;
+  border-radius:12px;
+  width:80%;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:16px;
+  border:none;
+  color:#fff;
+  transition:0.3s;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+.btn-chemise{background:#28a745;}
+.btn-chemise:hover{background:#1e7e34; transform:scale(1.05);}
+.btn-robe{background:#e83e8c;}
+.btn-robe:hover{background:#c2185b; transform:scale(1.05);}
+.btn-chaussures{background:#8b5a2b;}
+.btn-chaussures:hover{background:#5c3a1a; transform:scale(1.05);}
+
+/* --- Paiements & footer --- */
+.payments{
+  text-align:center;
+  margin:50px 20px;
+}
+footer{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+}
+
+/* --- Modal --- */
+#orderFormModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  z-index:1000;
+}
+.modal-content{
+  background:#fff;
+  margin:6% auto;
+  padding:35px;
+  border-radius:20px;
+  width:90%;
+  max-width:400px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.5);
+  text-align:center;
+  position:relative;
+}
+.close-btn{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:28px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#orderFormModal input, #orderFormModal select{
+  width:100%;
+  padding:14px;
+  margin:12px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+#orderFormModal input[readonly]{
+  background:#f0f0f0;
+}
+#orderFormModal button{
+  background:#111;
+  color:#fff;
+  border:none;
+  padding:15px;
+  border-radius:12px;
+  width:100%;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#orderFormModal button:hover{
+  background:#c6a85a;
+  color:#111;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FURLAX <span>STYLE SHOPP</span></div>
+  <p>Luxe • Élégance • Mode Italienne</p>
+</header>
+
+<nav>
+  <a href="#produits">Produits</a>
+  <a href="#paiement">Paiement</a>
+</nav>
+
+<section id="produits" class="catalogue">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1521334884684-d80222895322">
+<h3>Chemise Homme Luxe</h3>
+<p class="price">18 000 FCFA</p>
+<button class="btn btn-chemise" data-produit="Chemise" data-prix="18 000 FCFA">
+<i class="fab fa-whatsapp"></i> Commander
+</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1542060748-10c28b62716f">
+<h3>Robe Femme Chic</h3>
+<p class="price">25 000 FCFA</p>
+<button class="btn btn-robe" data-produit="Robe" data-prix="25 000 FCFA">
+<i class="fab fa-whatsapp"></i> Commander
+</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1528701800489-20be3c4c5b38">
+<h3>Chaussures Homme Italiennes</h3>
+<p class="price">35 000 FCFA</p>
+<button class="btn btn-chaussures" data-produit="Chaussures" data-prix="35 000 FCFA">
+<i class="fab fa-whatsapp"></i> Commander
+</button>
+</div>
+
+</section>
+
+<!-- Modal -->
+<div id="orderFormModal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h3>Votre Commande</h3>
+
+    <form id="orderForm">
+      <select id="productName" required>
+        <option value="">-- Choisissez le produit --</option>
+        <option>Chemise</option>
+        <option>Robe</option>
+        <option>Chaussures</option>
+        <option>Pantalon</option>
+        <option>T-shirt</option>
+        <option>Chapeau</option>
+        <option>Montre</option>
+      </select>
+
+      <input type="text" id="productPrice" placeholder="Prix" readonly>
+      <input type="text" id="name" placeholder="Votre nom" required>
+      <input type="tel" id="phone" placeholder="Votre téléphone" required>
+      <input type="number" id="quantity" value="1" min="1" required>
+
+      <button type="submit"><i class="fab fa-whatsapp"></i> Envoyer sur WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<section id="paiement" class="payments">
+<h2>Moyens de paiement acceptés</h2>
+<p>✔ MTN Mobile Money<br>✔ Orange Money<br>✔ Wave<br>✔ PayPal</p>
+</section>
+
+<footer>
+© 2026 Furlax Style Shopp – Boutique officielle
+</footer>
+
+<script>
+const buttons = document.querySelectorAll('.btn');
+const modal = document.getElementById('orderFormModal');
+const closeBtn = document.querySelector('.close-btn');
+const form = document.getElementById('orderForm');
+
+const productNameInput = document.getElementById('productName');
+const productPriceInput = document.getElementById('productPrice');
+const nameInput = document.getElementById('name');
+const phoneInput = document.getElementById('phone');
+const quantityInput = document.getElementById('quantity');
+
+// Prix des produits pour mise à jour automatique
+const prixProduits = {
+  "Chemise": "18 000 FCFA",
+  "Robe": "25 000 FCFA",
+  "Chaussures": "35 000 FCFA",
+  "Pantalon": "20 000 FCFA",
+  "T-shirt": "12 000 FCFA",
+  "Chapeau": "8 000 FCFA",
+  "Montre": "50 000 FCFA"
+};
+
+// Ouvrir modal et remplir produit + prix automatiquement
+buttons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const produit = btn.dataset.produit;
+    productNameInput.value = produit;
+    productPriceInput.value = prixProduits[produit] || "";
+    modal.style.display = 'block';
+  });
+});
+
+// Mettre à jour prix si l'utilisateur change le produit dans le select
+productNameInput.addEventListener('change', ()=>{
+  const produit = productNameInput.value;
+  productPriceInput.value = prixProduits[produit] || "";
+});
+
+// Fermer modal
+closeBtn.onclick = ()=> modal.style.display = 'none';
+window.onclick = e => { if(e.target === modal) modal.style.display = 'none'; };
+
+// Soumission
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+
+  if(!productNameInput.value || !nameInput.value || !phoneInput.value || quantityInput.value < 1){
+    alert("Veuillez remplir correctement tous les champs.");
+    return;
+  }
+
+  const message = `Bonjour, je m'appelle ${nameInput.value}, je souhaite commander ${quantityInput.value} x ${productNameInput.value} (${productPriceInput.value}). Téléphone : ${phoneInput.value}.`;
+  const url = "https://wa.me/2120786180694?text=" + encodeURIComponent(message);
+  window.location.href = url;
+});
+</script>
+
+</body>
+</html>
